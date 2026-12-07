@@ -1,0 +1,19 @@
+
+function selectEpisode(index) {
+  document.getElementById("episodeInfo").innerHTML = `
+    <h2>🎬 One Piece - Episode ${index + 1}</h2>
+    <p>Demo Video Player</p>
+
+    <video controls autoplay width="100%"
+      style="border-radius:12px; background:black;">
+
+      <source
+        src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+        type="video/mp4">
+
+      Your browser does not support video.
+    </video>
+
+    <p>Demo video is playing!</p>
+  `;
+}
