@@ -1,19 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANIMEVERSE – THE WORLD OF ANIME</title>
+<style>
+:root{--bg:#090b18;--panel:#14182b;--panel2:#1b2140;--text:#f5f6ff;--muted:#aab1ce;--pink:#ff4da6;--cyan:#51d9ff;--line:#303858}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#24214c 0,transparent 35%),var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+header{position:sticky;top:0;z-index:10;background:#090b18ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{max-width:1200px;margin:auto;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:900;letter-spacing:1px}.logo span{color:var(--pink)}
+nav{display:flex;gap:8px;flex-wrap:wrap}button,.btn{border:0;border-radius:10px;padding:10px 14px;background:var(--panel2);color:var(--text);font-weight:700;cursor:pointer}
+button:hover,.btn:hover{filter:brightness(1.2)}button.active{background:linear-gradient(90deg,var(--pink),#815cff)}
+main{max-width:1200px;margin:auto;padding:24px 20px 60px}
+.hero{padding:42px 28px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(110deg,#251a49dd,#11172ddd),url('https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=1500&q=80') center/cover;margin-bottom:28px}
+.hero h1{font-size:clamp(30px,5vw,52px);margin:0 0 10px}.hero h1 span{color:var(--pink)}.hero p{max-width:650px;color:#e2e5ff;line-height:1.6}
+.searchrow{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.searchrow input{flex:1;min-width:210px}
+input,select{background:#0d1122;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:15px;width:100%}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:30px 0 14px;flex-wrap:wrap}.sectionhead h2{margin:0;font-size:24px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.2s}.card:hover{transform:translateY(-4px);border-color:#7864c9}
+.poster{height:230px;background:#222944;display:flex;align-items:center;justify-content:center;overflow:hidden}.poster img{width:100%;height:100%;object-fit:cover}.poster .fallback{font-size:48px}
+.cardbody{padding:13px}.cardbody h3{margin:0 0 6px;font-size:17px}.meta{color:var(--muted);font-size:13px;margin-bottom:12px}.cardactions{display:flex;gap:8px}.cardactions button{flex:1;padding:9px 7px;font-size:12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:30px}
+.player{width:100%;max-height:520px;background:#000;border-radius:13px;display:block;margin:14px 0}
+.small{color:var(--muted);font-size:13px;line-height:1.55}.episode-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-top:14px}
+.episode{border:1px solid var(--line);background:#10152a;padding:12px;border-radius:11px}.episode strong{display:block;margin-bottom:6px}
+.notice{border-left:3px solid var(--cyan);padding:10px 13px;background:#101c2b;color:#dcefff;border-radius:7px;font-size:13px;line-height:1.5}
+footer{text-align:center;color:var(--muted);padding:25px;border-top:1px solid var(--line)}
+.hidden{display:none!important}
+@media(max-width:600px){.hero{padding:28px 18px}.poster{height:210px}.nav{justify-content:center}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+  <div class="logo">ANIME<span>VERSE</span></div>
+  <nav>
+    <button class="active" data-filter="All">Home</button>
+    <button data-filter="Anime">Anime</button>
+    <button data-filter="Cartoon">Cartoons</button>
+    <button id="favNav">My Favourites</button>
+    <button id="playerNav">Video Player</button>
+  </nav>
+</div></header>
+<main>
+  <section class="hero">
+    <h1>THE WORLD OF <span>ANIME</span></h1>
+    <p>Discover anime and cartoons, explore character galleries, save your favourites, and play video files you are allowed to use — all in one place.</p>
+    <div class="searchrow"><input id="search" type="search" placeholder="Search anime, cartoons or characters..."><button id="searchBtn" class="active">Search</button></div>
+  </section>
 
-function selectEpisode(index) {
-  document.getElementById("episodeInfo").innerHTML = `
-    <h2>🎬 One Piece - Episode ${index + 1}</h2>
-    <p>Demo Video Player</p>
+  <div class="sectionhead"><h2 id="catalogTitle">Explore Shows</h2><span class="small" id="count"></span></div>
+  <div class="filters">
+    <button class="active" data-filter="All">All</button>
+    <button data-filter="Anime">Anime</button>
+    <button data-filter="Cartoon">Cartoons</button>
+  </div>
+  <section class="grid" id="catalog"></section>
 
-    <video controls autoplay width="100%"
-      style="border-radius:12px; background:black;">
+  <section class="panel" id="details">
+    <div class="sectionhead"><h2 id="detailTitle">Show Details</h2><button id="closeDetails">Close</button></div>
+    <p class="small" id="detailText">Choose a show above to see its details.</p>
+    <div class="notice">Episode titles and show information are for browsing only. This website does not include or provide unauthorized copyrighted episodes.</div>
+  </section>
 
-      <source
-        src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
-        type="video/mp4">
-
-      Your browser does not support video.
-    </video>
-
-    <p>Demo video is playing!</p>
-  `;
+  <section class="panel" id="videoPanel">
+    <div class="sectionhead"><h2>ANIMEVERSE Video Player</h2><span class="small">No demo video included</span></div>
+    <p class="small">Select an MP4 video file that you own or are authorized to use. The video plays locally in this browser and is not uploaded to a server.</p>
+    <label class="small" for="videoFile">Choose an authorized video file</label>
+    <input type="file" id="videoFile" accept="video/mp4,video/webm,video/ogg">
+    <video id="video" class="player" controls playsinline></video>
+    <div class="searchrow">
+      <input id="videoUrl" type="url" placeholder="Or paste an authorized direct video URL (if embedding is permitted)">
+      <button id="loadUrl" class="active">Load URL</button>
+    </div>
+    <p class="small" id="videoStatus">No video selected.</p>
+    <div class="notice"><strong>Copyright reminder:</strong> Only use videos you created, own, or have explicit permission to stream. A normal streaming-service page URL usually cannot be used as a direct video URL. Do not download or upload episodes without the rights holder's permission.</div>
+  </section>
+</main>
+<footer>ANIMEVERSE • Made for anime and cartoon fans • No login or sign-up required</footer>
+<script>
+const shows = [
+ {name:"One Piece",type:"Anime",year:"1999",desc:"A grand pirate adventure following Monkey D. Luffy and the Straw Hat crew.",wiki:"One Piece"},
+ {name:"Demon Slayer",type:"Anime",year:"2019",desc:"Tanjiro Kamado's journey in a world where demons threaten people.",wiki:"Demon Slayer: Kimetsu no Yaiba"},
+ {name:"Naruto",type:"Anime",year:"2002",desc:"A young ninja works toward recognition and his dream of becoming Hokage.",wiki:"Naruto"},
+ {name:"Attack on Titan",type:"Anime",year:"2013",desc:"Humanity struggles to survive behind enormous walls.",wiki:"Attack on Titan"},
+ {name:"My Hero Academia",type:"Anime",year:"2016",desc:"A student dreams of becoming a hero in a world of superpowers.",wiki:"My Hero Academia"},
+ {name:"Dragon Ball",type:"Anime",year:"1986",desc:"Goku's adventures, friendships and martial-arts challenges.",wiki:"Dragon Ball"},
+ {name:"Tom and Jerry",type:"Cartoon",year:"1940",desc:"Classic comic adventures between a cat and a mouse.",wiki:"Tom and Jerry"},
+ {name:"Doraemon",type:"Cartoon",year:"1979",desc:"A robotic cat from the future helps Nobita with futuristic gadgets.",wiki:"Doraemon"},
+ {name:"Shinchan",type:"Cartoon",year:"1992",desc:"Comedy and everyday adventures with the mischievous Shinnosuke.",wiki:"Crayon Shin-chan"},
+ {name:"Motu Patlu",type:"Cartoon",year:"2012",desc:"Two friends get into funny adventures in Furfuri Nagar.",wiki:"Motu Patlu"},
+ {name:"The Powerpuff Girls",type:"Cartoon",year:"1998",desc:"Three superpowered sisters protect Townsville.",wiki:"The Powerpuff Girls"},
+ {name:"Pokémon",type:"Anime",year:"1997",desc:"Trainers and Pokémon travel together on exciting adventures.",wiki:"Pokémon"}
+];
+const catalog=document.getElementById('catalog'), search=document.getElementById('search');
+let currentFilter='All', favourites=JSON.parse(localStorage.getItem('av_favs')||'[]'), favOnly=false;
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function render(){
+ const q=search.value.trim().toLowerCase();
+ const list=shows.filter(s=>(currentFilter==='All'||s.type===currentFilter)&&(!favOnly||favourites.includes(s.name))&&(!q||(s.name+' '+s.type+' '+s.desc).toLowerCase().includes(q)));
+ catalog.innerHTML='';
+ document.getElementById('count').textContent=list.length+' shows';
+ document.getElementById('catalogTitle').textContent=favOnly?'My Favourites':'Explore Shows';
+ list.forEach((s,i)=>{
+  const card=document.createElement('article');card.className='card';
+  card.innerHTML=`<div class="poster"><div class="fallback">🎬</div></div><div class="cardbody"><h3>${esc(s.name)}</h3><div class="meta">${s.type} • ${s.year}</div><div class="cardactions"><button class="open">Details</button><button class="fav">${favourites.includes(s.name)?'♥ Saved':'♡ Save'}</button></div></div>`;
+  const img=document.createElement('img');img.alt=s.name+' image';img.loading='lazy';
+  fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(s.wiki))
+   .then(r=>r.ok?r.json():Promise.reject()).then(d=>{if(d.thumbnail&&d.thumbnail.source){img.src=d.thumbnail.source;card.querySelector('.poster').innerHTML='';card.querySelector('.poster').appendChild(img);}})
+   .catch(()=>{});
+  card.querySelector('.open').onclick=()=>showDetails(s);
+  card.querySelector('.fav').onclick=()=>{favourites=favourites.includes(s.name)?favourites.filter(x=>x!==s.name):[...favourites,s.name];localStorage.setItem('av_favs',JSON.stringify(favourites));render();};
+  catalog.appendChild(card);
+ });
 }
+function showDetails(s){
+ document.getElementById('detailTitle').textContent=s.name;
+ document.getElementById('detailText').textContent=s.desc+' Category: '+s.type+'. Year: '+s.year+'.';
+ document.getElementById('details').scrollIntoView({behavior:'smooth'});
+}
+document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{
+ currentFilter=b.dataset.filter;favOnly=false;
+ document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));
+ render();
+}));
+document.getElementById('favNav').onclick=()=>{favOnly=true;currentFilter='All';render();document.getElementById('catalog').scrollIntoView({behavior:'smooth'});};
+document.getElementById('playerNav').onclick=()=>document.getElementById('videoPanel').scrollIntoView({behavior:'smooth'});
+document.getElementById('searchBtn').onclick=()=>{favOnly=false;render();};
+search.addEventListener('input',()=>{favOnly=false;render();});
+document.getElementById('closeDetails').onclick=()=>{document.getElementById('detailTitle').textContent='Show Details';document.getElementById('detailText').textContent='Choose a show above to see its details.';};
+const video=document.getElementById('video'), status=document.getElementById('videoStatus');
+let activeObjectUrl=null;
+document.getElementById('videoFile').addEventListener('change',e=>{
+ const file=e.target.files[0];if(!file)return;
+ if(activeObjectUrl)URL.revokeObjectURL(activeObjectUrl);
+ activeObjectUrl=URL.createObjectURL(file);video.src=activeObjectUrl;
+ status.textContent='Loaded local file: '+file.name+' (not uploaded anywhere).';
+ video.load();
+});
+document.getElementById('loadUrl').onclick=()=>{
+ const url=document.getElementById('videoUrl').value.trim();
+ if(!url){status.textContent='Please enter an authorized direct video URL.';return;}
+ try{const parsed=new URL(url);if(!['http:','https:'].includes(parsed.protocol))throw new Error();}
+ catch{status.textContent='Please enter a valid HTTPS or HTTP URL.';return;}
+ if(activeObjectUrl){URL.revokeObjectURL(activeObjectUrl);activeObjectUrl=null;}
+ video.src=url;video.load();status.textContent='Trying the supplied URL. Playback depends on the host allowing direct embedding.';
+};
+render();
+</script>
+</body>
+</html>
